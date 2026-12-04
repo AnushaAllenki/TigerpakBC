@@ -32,6 +32,26 @@ pageextension 70100 SalesOrder_OnHold extends "Sales Order"
                 Editable = false;
             }
         }
+        addafter("Work Description")
+        {
+            field("Claude Description"; ClaudeDescription)
+            {
+                ApplicationArea = All;
+                //Importance = Additional;
+                MultiLine = true;
+                Editable = True;
+
+                trigger OnValidate()
+                var
+                    ClaudeDescriptionOutStream: OutStream;
+                begin
+                    Clear(Rec."Claude Description");
+                    Rec."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
+                    ClaudeDescriptionOutStream.WriteText(ClaudeDescription);
+                    Rec.Modify();
+                end;
+            }
+        }
 
         modify("Ship-to Address")  //Commented beacause of Shipping state vs Warehouse Location logic is enough and working fine - Tommy
 
@@ -45,11 +65,30 @@ pageextension 70100 SalesOrder_OnHold extends "Sales Order"
             end;
         }
 
-
     }
 
+    trigger OnAfterGetRecord()
+    begin
+        LoadClaudeDescription();
+    end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        LoadClaudeDescription();
+    end;
 
+    var
+        ClaudeDescription: Text;
 
+    local procedure LoadClaudeDescription()
+    var
+        ClaudeDescriptionInStream: InStream;
+        TypeHelper: Codeunit "Type Helper";
+    begin
+        Clear(ClaudeDescription);
+        Rec.CalcFields("Claude Description");
+        Rec."Claude Description".CreateInStream(ClaudeDescriptionInStream, TextEncoding::UTF8);
+        ClaudeDescription := TypeHelper.TryReadAsTextWithSepAndFieldErrMsg(ClaudeDescriptionInStream, TypeHelper.LFSeparator(), 'Claude Description');
+    end;
 }
 

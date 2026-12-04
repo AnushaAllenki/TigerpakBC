@@ -34,6 +34,29 @@ tableextension 70101 "Item_T-Ext" extends Item
             DataClassification = ToBeClassified;
         }
 
+        field(70120; "Expired/Cancelled"; Boolean)
+        {
+            Caption = 'Expired/Cancelled';
+            DataClassification = ToBeClassified;
+        }
+
+        field(70121; "US Expiry Comments"; Text[100])
+        {
+            Caption = 'US Expiry Comments';
+            DataClassification = ToBeClassified;
+        }
+        field(70122; "Limited Term"; Boolean)
+        {
+            Caption = 'Limited Term';
+            DataClassification = ToBeClassified;
+        }
+        field(70123; "PO Number"; Text[50])
+        {
+            Caption = 'PO Number';
+            DataClassification = ToBeClassified;
+        }
+
+
         modify(Classification)
         {
             trigger OnAfterValidate()
@@ -72,7 +95,7 @@ tableextension 70101 "Item_T-Ext" extends Item
         field(70108; Inventory_QLD; Decimal)
         {
             CalcFormula = sum("Item Ledger Entry".Quantity where("Item No." = field("No."),
-                                                                  "Location Code" = filter('QLD-LG'),
+                                                                  "Location Code" = filter('QLD-BB'),
                                                                   "Global Dimension 1 Code" = field("Global Dimension 1 Filter"),
                                                                   "Global Dimension 2 Code" = field("Global Dimension 2 Filter"),
                                                                   "Drop Shipment" = field("Drop Shipment Filter"),
@@ -201,6 +224,63 @@ tableextension 70101 "Item_T-Ext" extends Item
             DataClassification = ToBeClassified;
             TableRelation = Customer."No.";
         }
+
+        field(70118; "Exclude-Plytix"; Boolean)  //Tommy Request - 18/09/2026
+        {
+            Caption = 'Exclude-Plytix';
+            DataClassification = ToBeClassified;
+        }
+
+        field(70400; "UN No."; Code[20])
+        {
+            Caption = 'UN No.';
+            DataClassification = ToBeClassified;
+            tableRelation = "UN Number_DG"."No.";
+
+        }
+        field(70401; "Dangerous Goods Code"; Code[20])
+        {
+            Caption = 'Dangerous Goods Code';
+            DataClassification = ToBeClassified;
+            TableRelation = "Dangerous Goods"."Code";
+
+        }
+
+        field(70402; "Packing Group"; Text[100])
+        {
+
+            Caption = 'Packing Group';
+            DataClassification = ToBeClassified;
+            tableRelation = "Packing Group_DG"."Name";
+
+        }
+        field(70403; "Shipping Name"; Text[100])
+        {
+            Caption = 'Shipping Name';
+            DataClassification = ToBeClassified;
+            tableRelation = Shipping_DG."Name";
+
+        }
+        field(70404; "Hazchem Code"; Code[20])
+        {
+            Caption = 'Hazchem Code';
+            DataClassification = ToBeClassified;
+            tableRelation = Hazchem_DG."Code";
+        }
+        field(70405; "Package Type"; Text[100])
+        {
+            Caption = 'Package Type';
+            DataClassification = ToBeClassified;
+            tableRelation = "Package Type_DG"."Name";
+
+        }
+
+        field(70406; "Pack Quantity"; Text[50])
+        {
+            Caption = 'Pack Quantity';
+            DataClassification = ToBeClassified;
+        }
+
 
     }
     trigger OnInsert()

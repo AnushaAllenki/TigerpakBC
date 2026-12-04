@@ -2,7 +2,7 @@
   "id": "2cc9585b-d11d-4b9c-b39e-b8558554e040",
   "name": "Tigerpak-BC",
   "publisher": "Tigerpak",
-  "version": "26.08.19.02",
+  "version": "26.12.04.03",
   "brief": "",
   "target": "Cloud",
   "description": "",
@@ -12,37 +12,37 @@
   "url": "",
   "logo": "",
   "dependencies": [
+
     {
     "id" : "c4bae218-fc58-4850-a39e-60a59373688f",
     "name" : "Tigerpak-Base",
-    "version" : "2025.10.23.6",
-
+    "version" : "2026.11.17.10",
     "publisher" : "Wild-Tech"
     },
     {
       "id" : "754368ed-2446-4ced-afb2-c693c70dc5cb",
       "name" : "TigerPak - Email Processor",
-      "version" : "25.3.24.1",
+      "version" : "28.10.5.2",
       "publisher" : "Wild-Tech"
       }  
       ,
       {
       "id" : "2cac2e2b-e84d-4770-8dcd-0aa40c8238b4",
       "name" : "Tigerpak-Reports",
-      "version" : "25.10.6.1",
+      "version" : "28.10.5.0",
       "publisher" : "Wild-Tech"
       },
-         {
+        {
       "id" : "79715f43-6720-4902-8228-f525fd7c0fb1",
       "name" : "Tigerpak-Label Printing",
-      "version" : "26.1.0.0",
+      "version" : "28.10.5.0",
       "publisher" : "Wild-Tech"
       },
       
       {        
       "id" : "51def875-9c83-4326-a92a-fa50b262cd45",
       "name" : "WT-BackOrders",
-      "version" : "1.0.5.8",
+      "version" : "28.10.5.1",
       "publisher" : "Wild-Tech"
       },
       
@@ -50,14 +50,14 @@
     {
       "id" : "d36f1fab-93da-4ce2-8393-f683804f236d",
       "name" : "IA D365 BC Pages_1002",
-      "version" : "2.0.14.4",
+      "version" : "3.0.3.0",
       "publisher" : "Netstock"
       }
 ,
     {
       "id" : "6da8dd2f-e698-461f-9147-8e404244dd85",
       "name" : " Continia Document Capture",
-      "version" : "26.0.2.200769",
+      "version" : "29.1.1.254656",
       "publisher" : "Continia Software"
       }
   
